@@ -47,13 +47,7 @@ const projects: Project[] = [
     icon: "/Bayana app icon.png",
     caseStudy: "coming-soon",
     liveUrl: "https://www.joinbayana.com/",
-    slides: [
-      "/Bayana image preview.png",
-      "/Bayana slide - 4.png",
-      "/Bayana slide - 3.png",
-      "/Bayana slide - 1.png",
-      "/Bayana slide - 2.png",
-    ],
+    video: "/Bayana video.mp4",
   },
   {
     name: "GoSource",

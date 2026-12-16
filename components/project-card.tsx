@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import { useRef, useState, useCallback, useEffect } from "react";
+import { optimizedImageUrl, preloadImage } from "@/lib/optimized-image";
+
+const CARD_IMAGE_SIZES = "(max-width: 768px) 80vw, 26vw";
 
 export interface Project {
   name: string;
@@ -40,10 +43,7 @@ export function ProjectCard({ project, delay = 0, onClick }: { project: Project;
           }
           if (!preloaded && project.slides) {
             preloaded = true;
-            project.slides.forEach((src) => {
-              const img = new window.Image();
-              img.src = src;
-            });
+            project.slides.forEach((src) => preloadImage(src, CARD_IMAGE_SIZES));
           }
         } else {
           if (project.video && videoRef.current) {
@@ -80,10 +80,7 @@ export function ProjectCard({ project, delay = 0, onClick }: { project: Project;
       setIsPlaying(true);
     }
     if (project.slides) {
-      project.slides.forEach((src) => {
-        const img = new window.Image();
-        img.src = src;
-      });
+      project.slides.forEach((src) => preloadImage(src, CARD_IMAGE_SIZES));
     }
   }
 
@@ -251,7 +248,7 @@ export function ProjectCard({ project, delay = 0, onClick }: { project: Project;
                       src={slide}
                       alt={project.name}
                       fill
-                      sizes="(max-width: 768px) 80vw, 26vw"
+                      sizes={CARD_IMAGE_SIZES}
                       className={`${project.slideFit === "contain" ? "object-contain" : "object-cover"} object-top`}
                     />
                   </div>
@@ -264,7 +261,7 @@ export function ProjectCard({ project, delay = 0, onClick }: { project: Project;
                     src={project.image}
                     alt={project.name}
                     fill
-                    sizes="(max-width: 768px) 80vw, 26vw"
+                    sizes={CARD_IMAGE_SIZES}
                     className="object-cover object-top"
                   />
                 )}
@@ -272,6 +269,7 @@ export function ProjectCard({ project, delay = 0, onClick }: { project: Project;
                   <video
                     ref={videoRef}
                     src={project.video}
+                    poster={optimizedImageUrl(project.image, 828)}
                     muted
                     playsInline
                     loop

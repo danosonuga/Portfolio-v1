@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useCallback, useRef } from "react";
 import type { Project } from "./project-card";
+import { optimizedImage, optimizedImageUrl } from "@/lib/optimized-image";
 
 export function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const [slideIndex, setSlideIndex] = useState(0);
@@ -93,8 +94,8 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
     if (project.video) {
       return (
         <>
-          <img src={project.image} alt={project.name} className={`h-auto w-full rounded-xl ${isPlaying ? "invisible" : ""}`} />
-          <video ref={videoRef} src={project.video} muted playsInline loop className={`absolute inset-0 h-full w-full rounded-xl object-contain transition-opacity duration-200 ${isPlaying ? "opacity-100" : "opacity-0"}`} />
+          <img {...optimizedImage(project.image, "1100px")} alt={project.name} className={`h-auto w-full rounded-xl ${isPlaying ? "invisible" : ""}`} />
+          <video ref={videoRef} src={project.video} poster={optimizedImageUrl(project.image, 1200)} muted playsInline loop className={`absolute inset-0 h-full w-full rounded-xl object-contain transition-opacity duration-200 ${isPlaying ? "opacity-100" : "opacity-0"}`} />
           <button onClick={togglePlayPause} aria-label={isPlaying ? "Pause video" : "Play video"} className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20">
             <Image src={isPlaying ? "/pause_filled.svg" : "/play_filled.svg"} alt={isPlaying ? "Pause" : "Play"} width={14} height={14} />
           </button>

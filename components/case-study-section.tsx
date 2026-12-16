@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ScrollReveal } from "./scroll-reveal";
 import type { CaseStudySection as SectionType } from "@/lib/projects";
+import { optimizedImage } from "@/lib/optimized-image";
 
 function sectionId(section: SectionType): string | undefined {
   const label = section.heading || section.title;
@@ -305,15 +306,17 @@ function CaseStudyBlock({ section }: { section: SectionType }) {
               <div className="mx-auto w-[90%] md:w-[80%]">
                 <div className="relative">
                   <img
-                    src={section.image!}
+                    {...optimizedImage(section.image!, "(max-width: 768px) 90vw, 80vw")}
                     alt=""
+                    loading="lazy"
                     aria-hidden="true"
                     className="absolute inset-0 h-full w-full scale-[1.02] rounded-[12px] blur-[40px] opacity-40 md:rounded-[16px] md:blur-[60px]"
                   />
                   <div className="relative overflow-hidden rounded-[12px] md:rounded-[16px]">
                     <img
-                      src={section.image!}
+                      {...optimizedImage(section.image!, "(max-width: 768px) 90vw, 80vw")}
                       alt={section.imageAlt || ""}
+                      loading="lazy"
                       className="h-auto w-full"
                     />
                   </div>
