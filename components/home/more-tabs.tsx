@@ -162,7 +162,7 @@ function ShotsGrid() {
                   src={shots[j].src}
                   alt=""
                   fill
-                  sizes="(max-width: 600px) 50vw, 280px"
+                  sizes="(max-width: 600px) 34vw, 190px"
                   style={{ objectFit: "cover" }}
                 />
               </button>

@@ -212,6 +212,7 @@ export const shots = [
 
 /** Staggered columns: [shot index, tile aspect ratio]. Both columns add up to the same height. */
 export const shotColumns: [number, string][][] = [
-  [[0, "4 / 5"], [2, "4 / 3"], [8, "4 / 5"], [4, "1 / 1"], [6, "4 / 3"]],
-  [[1, "1 / 1"], [7, "4 / 5"], [3, "4 / 3"], [5, "4 / 3"], [9, "4 / 5"]],
+  [[0, "4 / 5"], [3, "4 / 3"], [6, "1 / 1"], [9, "4 / 5"]],
+  [[1, "4 / 5"], [7, "2 / 3"], [4, "2 / 3"]],
+  [[2, "2 / 3"], [8, "2 / 3"], [5, "4 / 5"]],
 ];
