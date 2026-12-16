@@ -1,13 +1,14 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { getCaseStudy, caseStudies } from "@/lib/projects";
+import { notFound } from "next/navigation";
+import { getCaseStudy, publishedCaseStudySlugs } from "@/lib/projects";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return Object.keys(caseStudies).map((slug) => ({ slug }));
+  return publishedCaseStudySlugs().map((slug) => ({ slug }));
 }
 
 async function loadImage(name: string) {
@@ -18,7 +19,7 @@ async function loadImage(name: string) {
 export default async function OGImage(props: PageProps<"/work/[slug]">) {
   const { slug } = await props.params;
   const project = getCaseStudy(slug);
-  if (!project) return new ImageResponse(<div />, { ...size });
+  if (!project) notFound();
 
   const icon = await loadImage(project.icon.replace(/^\//, ""));
 

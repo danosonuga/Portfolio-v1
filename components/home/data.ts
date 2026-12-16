@@ -91,7 +91,8 @@ export const carouselProjects: CarouselProject[] = [
   {
     name: "Daash",
     text: "Powered ₦8.7B+ in transaction value.",
-    href: "/work/daash",
+    href: "https://daashapp.co/",
+    external: true,
     image: "/Daash image preview.png",
     video: "/Daash preview new.mp4",
   },

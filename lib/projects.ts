@@ -551,6 +551,17 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
+/**
+ * Case studies kept in the code but not published: their pages return 404 and
+ * they are left out of static generation and the sitemap. Remove a slug to show it again.
+ */
+const hiddenCaseStudies = new Set<string>(["daash"]);
+
+export function publishedCaseStudySlugs(): string[] {
+  return Object.keys(caseStudies).filter((slug) => !hiddenCaseStudies.has(slug));
+}
+
 export function getCaseStudy(slug: string): CaseStudy | undefined {
+  if (hiddenCaseStudies.has(slug)) return undefined;
   return caseStudies[slug];
 }

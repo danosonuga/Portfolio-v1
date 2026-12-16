@@ -3,14 +3,14 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProjectHero } from "@/components/project-hero";
 import { CaseStudyRenderer } from "@/components/case-study-section";
-import { getCaseStudy, caseStudies } from "@/lib/projects";
+import { getCaseStudy, publishedCaseStudySlugs } from "@/lib/projects";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { Footer } from "@/components/footer";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { SectionNavigator } from "@/components/section-navigator";
 
 export function generateStaticParams() {
-  return Object.keys(caseStudies).map((slug) => ({ slug }));
+  return publishedCaseStudySlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata(

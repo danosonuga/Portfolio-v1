@@ -26,7 +26,6 @@ const projects: Project[] = [
     image: "/Daash image preview.png",
     icon: "/Daash app icon.png",
     badge: "₦8.7B+ transaction value",
-    caseStudy: "daash",
     liveUrl: "https://daashapp.co/",
     video: "/Daash preview new.mp4",
   },
