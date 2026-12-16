@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { optimizedImageUrl } from "@/lib/optimized-image";
 import { carouselProjects, type CarouselProject } from "./data";
@@ -211,13 +210,9 @@ function Card({
     </>
   );
 
-  return p.external ? (
+  return (
     <a className="card" href={p.href} target="_blank" rel="noopener noreferrer" tabIndex={tabIndex} onClick={onClick}>
       {body}
     </a>
-  ) : (
-    <Link className="card" href={p.href} transitionTypes={["nav-forward"]} tabIndex={tabIndex} onClick={onClick}>
-      {body}
-    </Link>
   );
 }

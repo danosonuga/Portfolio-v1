@@ -74,8 +74,8 @@ export type CompanyKey = (typeof companyOrder)[number];
 export type CarouselProject = {
   name: string;
   text: string;
+  /** Live product site; cards open it in a new tab. */
   href: string;
-  external?: boolean;
   image: string;
   video?: string;
   badge?: string;
@@ -84,8 +84,8 @@ export type CarouselProject = {
 export const carouselProjects: CarouselProject[] = [
   {
     name: "Remita",
-    text: "Processed about **₦100 trillion** in 2025.",
-    href: "/work/remita",
+    text: "Processed more than **₦100 trillion** in payments.",
+    href: "https://www.remita.net/",
     image: "/Remita image preview.png",
     badge: "Confidential",
   },
@@ -93,14 +93,13 @@ export const carouselProjects: CarouselProject[] = [
     name: "Daash",
     text: "Powered **₦8.7B+** in transaction value.",
     href: "https://daashapp.co/",
-    external: true,
     image: "/Daash image preview.png",
     video: "/Daash preview new.mp4",
   },
   {
     name: "Coldstone",
-    text: "Launched the refreshed ordering site in **2+ countries**.",
-    href: "/work/cold-stone",
+    text: "Launched in Nigeria and Kenya, with **₦150M+** in transactions.",
+    href: "https://coldstonecreamery.ng/",
     image: "/Coldstone image preview.png",
     video: "/Coldstone video.mp4",
   },
@@ -108,15 +107,14 @@ export const carouselProjects: CarouselProject[] = [
     name: "Bayana",
     text: "The trusted ecosystem for social impact.",
     href: "https://www.joinbayana.com/",
-    external: true,
     image: "/Bayana image preview.png",
     video: "/Bayana video.mp4",
     badge: "Case study soon",
   },
   {
     name: "GoSource",
-    text: "Grocery sourcing for businesses.",
-    href: "/work/gosource",
+    text: "Supported about **5,000** orders and **₦500M+** in revenue.",
+    href: "https://gosource.app/",
     image: "/GoSource image preview.png",
     badge: "Confidential",
   },
@@ -124,7 +122,6 @@ export const carouselProjects: CarouselProject[] = [
     name: "Lovebox",
     text: "**15,000+** cards sent.",
     href: "https://lovebox.africa/",
-    external: true,
     image: "/Lovebox image preview.png",
   },
 ];
