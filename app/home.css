@@ -5,6 +5,7 @@
   --h-bg: #ffffff;
   --h-elev: #ffffff;
   --h-fg: #2a2a2a;
+  --h-strong: #2a2a2a;
   --h-muted: #595959;
   --h-muted2: #767676;
   --h-faint: #b2b2b2;
@@ -27,6 +28,7 @@
   --h-bg: #111111;
   --h-elev: #1a1a1a;
   --h-fg: #ededed;
+  --h-strong: #ffffff;
   --h-muted: #a3a3a3;
   --h-muted2: #8f8f8f;
   --h-faint: #6b6b6b;
@@ -82,6 +84,12 @@
 .home a.h-link:hover {
   color: var(--h-fg);
   text-decoration-color: var(--h-line-strong);
+}
+
+/* Key figures (marked with **…** in data.ts) */
+.h-figure {
+  color: var(--h-strong);
+  font-weight: inherit;
 }
 
 /* Page-load entrance, staggered by --i */

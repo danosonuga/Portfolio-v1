@@ -70,6 +70,7 @@ export const companies: Record<string, Company> = {
 export const companyOrder = ["bayana", "remita", "daash", "coldstone", "gosource", "lovebox"] as const;
 export type CompanyKey = (typeof companyOrder)[number];
 
+/** Text in **double asterisks** is a key figure: <Figures> shows it in the strong text colour. */
 export type CarouselProject = {
   name: string;
   text: string;
@@ -83,14 +84,14 @@ export type CarouselProject = {
 export const carouselProjects: CarouselProject[] = [
   {
     name: "Remita",
-    text: "Processed about ₦100 trillion in 2025.",
+    text: "Processed about **₦100 trillion** in 2025.",
     href: "/work/remita",
     image: "/Remita image preview.png",
     badge: "Confidential",
   },
   {
     name: "Daash",
-    text: "Powered ₦8.7B+ in transaction value.",
+    text: "Powered **₦8.7B+** in transaction value.",
     href: "https://daashapp.co/",
     external: true,
     image: "/Daash image preview.png",
@@ -98,7 +99,7 @@ export const carouselProjects: CarouselProject[] = [
   },
   {
     name: "Coldstone",
-    text: "Launched the refreshed ordering site in 2+ countries.",
+    text: "Launched the refreshed ordering site in **2+ countries**.",
     href: "/work/cold-stone",
     image: "/Coldstone image preview.png",
     video: "/Coldstone video.mp4",
@@ -121,7 +122,7 @@ export const carouselProjects: CarouselProject[] = [
   },
   {
     name: "Lovebox",
-    text: "15,000+ cards sent.",
+    text: "**15,000+** cards sent.",
     href: "https://lovebox.africa/",
     external: true,
     image: "/Lovebox image preview.png",
@@ -153,11 +154,11 @@ export const experience: Experience[] = [
     company: "IPC Africa",
     sub: "Operations & procurement platforms",
     dates: "2024—25",
-    metric: "₦8.8B+ order value · ₦500M+ procurement revenue",
+    metric: "**₦8.8B+** order value · **₦500M+** procurement revenue",
     points: [
       "Worked with the team to build Daash, GoSource and Relay — now the operational backbone of the company.",
-      "Daash runs restaurant sales, POS, orders and inventory for 800+ businesses and 50,000 customers.",
-      "GoSource handles B2B food procurement, with about 5,000 orders in a year.",
+      "Daash runs restaurant sales, POS, orders and inventory for **800+** businesses and **50,000** customers.",
+      "GoSource handles B2B food procurement, with about **5,000** orders in a year.",
     ],
   },
   {
@@ -165,7 +166,7 @@ export const experience: Experience[] = [
     company: "Coldstone",
     sub: "Digital ordering",
     dates: "2024—25",
-    metric: "₦150M+ in transactions",
+    metric: "**₦150M+** in transactions",
     points: [
       "Designed the ordering experience in about two days, with a management demo on the third.",
       "With no brand guidelines available, visited a store to study the experience behind the brand.",
@@ -177,7 +178,7 @@ export const experience: Experience[] = [
     company: "Lovebox",
     sub: "Cards and gifts",
     dates: "2024",
-    metric: "15,000+ cards sent",
+    metric: "**15,000+** cards sent",
     points: [
       "Worked directly with the CEO.",
       "Designed the card gifting experience and a Secret Santa platform.",
@@ -188,7 +189,7 @@ export const experience: Experience[] = [
     company: "Remita",
     sub: "Payments ecosystem",
     dates: "2023",
-    metric: "₦100T+ processed",
+    metric: "**₦100T+** processed",
     points: [
       "Contributed across merchant, agency and corporate products in an ecosystem that had evolved for almost two decades.",
       "Redesigned payment flows and dashboards for merchants, and tools for agents processing transactions.",

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { experience, shotColumns, shots } from "./data";
+import { Figures } from "./figures";
 
 type Tab = "experience" | "shots";
 
@@ -97,7 +98,12 @@ function ExperienceList() {
                 <div style={{ padding: "0 12px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
                   <p style={{ margin: 0, fontSize: 14, lineHeight: "20px", color: "var(--h-muted2)" }}>
                     {e.dates}
-                    {e.metric && <span style={{ color: "var(--h-fg)" }}> · {e.metric}</span>}
+                    {e.metric && (
+                      <>
+                        {" · "}
+                        <Figures text={e.metric} />
+                      </>
+                    )}
                   </p>
                   <ul
                     style={{
@@ -111,7 +117,9 @@ function ExperienceList() {
                     }}
                   >
                     {e.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
+                      <li key={pt}>
+                        <Figures text={pt} />
+                      </li>
                     ))}
                   </ul>
                 </div>

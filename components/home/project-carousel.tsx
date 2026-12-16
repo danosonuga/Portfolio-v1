@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { optimizedImageUrl } from "@/lib/optimized-image";
 import { carouselProjects, type CarouselProject } from "./data";
+import { Figures } from "./figures";
 
 const AUTOPLAY_MS = 4000;
 const CARD_SIZES = "(max-width: 600px) 80vw, 480px";
@@ -203,7 +204,9 @@ function Card({
             </span>
           )}
         </div>
-        <span style={{ color: "var(--h-muted2)" }}>{p.text}</span>
+        <span style={{ color: "var(--h-muted2)" }}>
+          <Figures text={p.text} />
+        </span>
       </div>
     </>
   );
