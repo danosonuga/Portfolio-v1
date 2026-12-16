@@ -143,7 +143,10 @@ export const experience: Experience[] = [
     company: "Bayana",
     sub: "Social impact ecosystem",
     dates: "2025—Now",
-    points: ["[What you did — add 2–3 points]"],
+    points: [
+      "Leading design with two other product designers.",
+      "Building the NGO platform, the volunteering app and the admin side.",
+    ],
   },
   {
     year: "2025",
@@ -152,10 +155,9 @@ export const experience: Experience[] = [
     dates: "2024—25",
     metric: "₦8.8B+ order value · ₦500M+ procurement revenue",
     points: [
-      "Sole Product Designer on a restaurant operations platform, joining while it was still being shaped — alongside the CTO, two engineers and a PM.",
-      "Visited restaurants and spoke with their teams to understand daily workflows before designing anything.",
-      "Designed one connected system across Sales, POS, Orders, Inventory, Online Store, Customers and Reports — now used by 800+ businesses and 50,000 customers.",
-      "Designed the internal procurement, inventory and admin tools behind a B2B food marketplace, supporting about 5,000 orders in a year.",
+      "Worked with the team to build Daash, GoSource and Relay — now the operational backbone of the company.",
+      "Daash runs restaurant sales, POS, orders and inventory for 800+ businesses and 50,000 customers.",
+      "GoSource handles B2B food procurement, with about 5,000 orders in a year.",
     ],
   },
   {
@@ -176,7 +178,10 @@ export const experience: Experience[] = [
     sub: "Cards and gifts",
     dates: "2024",
     metric: "15,000+ cards sent",
-    points: ["[What you did — add 2–3 points]"],
+    points: [
+      "Worked directly with the CEO.",
+      "Designed the card gifting experience and a Secret Santa platform.",
+    ],
   },
   {
     year: "2023",

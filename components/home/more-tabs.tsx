@@ -201,11 +201,8 @@ function ShotsGrid() {
             >
               {active + 1} / {count}
             </span>
-            <button type="button" className="lb-btn" onClick={() => step(1)} aria-label="Next shot">
+            <button type="button" className="lb-btn" onClick={() => step(1)} aria-label="Next shot" autoFocus>
               →
-            </button>
-            <button type="button" className="lb-btn" onClick={() => setActive(null)} aria-label="Close" autoFocus>
-              ✕
             </button>
           </div>
         </div>
