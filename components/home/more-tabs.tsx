@@ -58,16 +58,63 @@ export function MoreTabs() {
   );
 }
 
+type Glide = { index: number | null; shown: boolean; moving: boolean; top: number; left: number; width: number; height: number };
+
+/**
+ * One shared hover highlight sits behind the rows. It fades in on the first row
+ * you hover, then glides (moves and resizes) to each row you move to, and fades
+ * out when the pointer leaves the list.
+ */
 function ExperienceList() {
   const [open, setOpen] = useState<number | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [glide, setGlide] = useState<Glide>({ index: null, shown: false, moving: false, top: 0, left: 0, width: 0, height: 0 });
+
+  const boxOf = (index: number) => {
+    const row = rowRefs.current[index];
+    const list = listRef.current;
+    if (!row || !list) return null;
+    const r = row.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    return { top: r.top - l.top, left: r.left - l.left, width: r.width, height: r.height };
+  };
+
+  const hover = (index: number) => {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    const box = boxOf(index);
+    if (!box) return;
+    // Glide only when it is already showing; otherwise appear in place.
+    setGlide((g) => ({ ...box, index, shown: true, moving: g.shown }));
+  };
+
+  // Opening or closing a row changes the heights: once it has rendered, move the
+  // highlight to where the hovered row now sits.
+  const toggle = (index: number) => {
+    setOpen((o) => (o === index ? null : index));
+    requestAnimationFrame(() =>
+      setGlide((g) => {
+        const box = g.index === null ? null : boxOf(g.index);
+        return box ? { ...g, ...box } : g;
+      })
+    );
+  };
 
   return (
     <ul
+      ref={listRef}
       id="panel-experience"
       role="tabpanel"
       aria-labelledby="tab-experience"
-      style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 4 }}
+      onMouseLeave={() => setGlide((g) => ({ ...g, index: null, shown: false, moving: false }))}
+      style={{ position: "relative", listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 4 }}
     >
+      <li
+        className="xp-glide"
+        aria-hidden="true"
+        data-moving={glide.moving || undefined}
+        style={{ top: glide.top, left: glide.left, width: glide.width, height: glide.height, opacity: glide.shown ? 1 : 0 }}
+      />
       {experience.map((e, k) => {
         const firstOfYear = k === 0 || experience[k - 1].year !== e.year;
         const isOpen = open === k;
@@ -84,12 +131,19 @@ function ExperienceList() {
             >
               {firstOfYear ? e.year : ""}
             </span>
-            <div className="xp" data-open={isOpen || undefined}>
+            <div
+              ref={(el) => {
+                rowRefs.current[k] = el;
+              }}
+              className="xp"
+              data-open={isOpen || undefined}
+              onMouseEnter={() => hover(k)}
+            >
               <button
                 className="xp-btn"
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? null : k)}
+                onClick={() => toggle(k)}
               >
                 <span style={{ fontWeight: 500, color: "var(--h-fg)", whiteSpace: "nowrap" }}>{e.company}</span>
                 <span style={{ color: "var(--h-muted)", flex: "1 1 auto", minWidth: 0 }}>{e.sub}</span>

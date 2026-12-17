@@ -369,16 +369,29 @@
 }
 
 .xp {
+  position: relative;
+  z-index: 1;
   border-radius: 12px;
   transition: background 0.15s ease;
 }
 
-.xp:hover {
-  background: var(--h-hover);
-}
-
 .xp[data-open] {
   background: var(--h-hover-strong);
+}
+
+/* One hover highlight shared by every row: it glides from row to row. */
+.xp-glide {
+  position: absolute;
+  z-index: 0;
+  border-radius: 12px;
+  background: var(--h-hover);
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.xp-glide[data-moving] {
+  transition: opacity 0.15s ease, top 0.28s var(--h-ease), left 0.28s var(--h-ease), width 0.28s var(--h-ease),
+    height 0.28s var(--h-ease);
 }
 
 .xp-btn {
@@ -608,6 +621,11 @@
 
   .tab-ind {
     transition: none;
+  }
+
+  .xp-glide,
+  .xp-glide[data-moving] {
+    transition: opacity 0.12s;
   }
 
   .lb,
