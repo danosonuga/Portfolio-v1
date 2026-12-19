@@ -416,18 +416,11 @@
 }
 
 /* UI shots */
-.grid-shots {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-  align-items: start;
-}
-
-.shot-col {
+.shots-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
+  margin-top: 12px;
 }
 
 .shot-btn {
@@ -562,9 +555,8 @@
     transform: none !important;
   }
 
-  .grid-shots,
-  .shot-col {
-    gap: 8px;
+  .shots-list {
+    gap: 12px;
   }
 
   .shot-btn {

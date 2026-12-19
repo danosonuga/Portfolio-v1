@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { experience, shotColumns, shots } from "./data";
+import { experience, shots } from "./data";
 import { Figures } from "./figures";
 
 type Tab = "experience" | "shots";
 
-/** Work experience and UI shots, behind two tabs with a sliding underline. */
+/** UI shots and work experience, behind two tabs with a sliding underline. */
 export function MoreTabs() {
-  const [tab, setTab] = useState<Tab>("experience");
+  const [tab, setTab] = useState<Tab>("shots");
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ experience: null, shots: null });
   const [indicator, setIndicator] = useState({ x: 0, w: 0 });
 
@@ -44,8 +44,8 @@ export function MoreTabs() {
   return (
     <section className="h-enter home-more" style={{ ["--i" as string]: 3, marginTop: 72 }} aria-label="More">
       <div role="tablist" style={{ position: "relative", display: "flex", gap: 22, marginBottom: 12 }}>
-        {tabButton("experience", "Work experience")}
         {tabButton("shots", "UI shots")}
+        {tabButton("experience", "Work experience")}
         <span
           className="tab-ind"
           aria-hidden="true"
@@ -53,7 +53,7 @@ export function MoreTabs() {
         />
       </div>
 
-      {tab === "experience" ? <ExperienceList /> : <ShotsGrid />}
+      {tab === "shots" ? <ShotsGrid /> : <ExperienceList />}
     </section>
   );
 }
@@ -208,28 +208,25 @@ function ShotsGrid() {
 
   return (
     <>
-      <div id="panel-shots" role="tabpanel" aria-labelledby="tab-shots" className="grid-shots">
-        {shotColumns.map((column, c) => (
-          <div key={c} className="shot-col">
-            {column.map(([j, ratio]) => (
-              <button
-                key={j}
-                type="button"
-                className="shot-btn"
-                onClick={() => setActive(j)}
-                aria-label={`Open UI exploration ${j + 1}`}
-                style={{ aspectRatio: ratio }}
-              >
-                <Image
-                  src={shots[j].src}
-                  alt=""
-                  fill
-                  sizes="(max-width: 600px) 34vw, 190px"
-                  style={{ objectFit: "cover" }}
-                />
-              </button>
-            ))}
-          </div>
+      {/* One shot per row, full width and uncropped, so each screen is seen whole. */}
+      <div id="panel-shots" role="tabpanel" aria-labelledby="tab-shots" className="shots-list">
+        {shots.map((s, j) => (
+          <button
+            key={s.src}
+            type="button"
+            className="shot-btn"
+            onClick={() => setActive(j)}
+            aria-label={`Open UI exploration ${j + 1}`}
+          >
+            <Image
+              src={s.src}
+              alt={`UI exploration ${j + 1}`}
+              width={s.width}
+              height={s.height}
+              sizes="(max-width: 600px) 100vw, 560px"
+              style={{ display: "block", width: "100%", height: "auto" }}
+            />
+          </button>
         ))}
       </div>
 

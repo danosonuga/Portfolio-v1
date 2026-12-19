@@ -213,10 +213,3 @@ export const shots = [
   shot("image 13.png", true),
   shot("image 14.png"),
 ];
-
-/** Staggered columns: [shot index, tile aspect ratio]. Both columns add up to the same height. */
-export const shotColumns: [number, string][][] = [
-  [[0, "4 / 5"], [3, "4 / 3"], [6, "1 / 1"], [9, "4 / 5"]],
-  [[1, "4 / 5"], [7, "2 / 3"], [4, "2 / 3"]],
-  [[2, "2 / 3"], [8, "2 / 3"], [5, "4 / 5"]],
-];
