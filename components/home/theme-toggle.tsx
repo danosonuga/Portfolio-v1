@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { CHRISTMAS } from "./christmas/config";
 import { THEME_KEY } from "./theme-script";
 
 function setTheme(theme: "light" | "dark") {
@@ -16,7 +17,9 @@ function setTheme(theme: "light" | "dark") {
 
 export function ThemeToggle() {
   // Follow the system setting until the visitor picks a theme themselves.
+  // At Christmas the default is always dark, so there is nothing to follow.
   useEffect(() => {
+    if (CHRISTMAS) return;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
       let saved: string | null = null;
