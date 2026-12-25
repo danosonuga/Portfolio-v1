@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { experience, shots } from "./data";
+import { SnowLedge } from "./christmas/snow-ledge";
 import { Figures } from "./figures";
 
 type Tab = "experience" | "shots";
@@ -211,22 +212,24 @@ function ShotsGrid() {
       {/* One shot per row, full width and uncropped, so each screen is seen whole. */}
       <div id="panel-shots" role="tabpanel" aria-labelledby="tab-shots" className="shots-list">
         {shots.map((s, j) => (
-          <button
-            key={s.src}
-            type="button"
-            className="shot-btn"
-            onClick={() => setActive(j)}
-            aria-label={`Open UI exploration ${j + 1}`}
-          >
-            <Image
-              src={s.src}
-              alt={`UI exploration ${j + 1}`}
-              width={s.width}
-              height={s.height}
-              sizes="(max-width: 600px) 100vw, 560px"
-              style={{ display: "block", width: "100%", height: "auto" }}
-            />
-          </button>
+          <div key={s.src} className="snow-on">
+            <SnowLedge max={14} />
+            <button
+              type="button"
+              className="shot-btn"
+              onClick={() => setActive(j)}
+              aria-label={`Open UI exploration ${j + 1}`}
+            >
+              <Image
+                src={s.src}
+                alt={`UI exploration ${j + 1}`}
+                width={s.width}
+                height={s.height}
+                sizes="(max-width: 600px) 100vw, 560px"
+                style={{ display: "block", width: "100%", height: "auto" }}
+              />
+            </button>
+          </div>
         ))}
       </div>
 

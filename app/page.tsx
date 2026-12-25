@@ -4,7 +4,13 @@ import { Intro } from "@/components/home/intro";
 import { ProjectCarousel } from "@/components/home/project-carousel";
 import { MoreTabs } from "@/components/home/more-tabs";
 import { ThemeToggle } from "@/components/home/theme-toggle";
+import { CHRISTMAS } from "@/components/home/christmas/config";
+import { Lights, SantaHat } from "@/components/home/christmas/decorations";
+import { Snow } from "@/components/home/christmas/snow";
+import { SnowLedge } from "@/components/home/christmas/snow-ledge";
+import { SnowToggle } from "@/components/home/christmas/snow-toggle";
 import "./home.css";
+import "./christmas.css";
 
 const socials = [
   { label: "X", href: "https://x.com/danosonuga" },
@@ -20,23 +26,30 @@ export default function Home() {
       exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
       default="none"
     >
-      <div className="home">
+      <div className="home" data-christmas={CHRISTMAS || undefined}>
+        {CHRISTMAS && <Lights />}
         <main className="home-col">
           <header className="h-enter" style={{ ["--i" as string]: 0, display: "flex", flexDirection: "column", gap: 16 }}>
-            <Image
-              src="/profile pic.png"
-              alt="Daniel Osonuga"
-              width={36}
-              height={36}
-              priority
-              style={{ borderRadius: "50%", objectFit: "cover" }}
-            />
+            <div className="santa-wrap">
+              <Image
+                src="/profile pic.png"
+                alt="Daniel Osonuga"
+                width={36}
+                height={36}
+                priority
+                style={{ display: "block", borderRadius: "50%", objectFit: "cover" }}
+              />
+              {CHRISTMAS && <SantaHat />}
+            </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
               <div>
                 <h1 style={{ margin: 0, fontSize: 15, lineHeight: "22px", fontWeight: 500 }}>Daniel Osonuga</h1>
                 <p style={{ margin: 0, lineHeight: "22px", color: "var(--h-muted)" }}>Product Designer</p>
               </div>
-              <ThemeToggle />
+              <div style={{ display: "flex" }}>
+                {CHRISTMAS && <SnowToggle />}
+                <ThemeToggle />
+              </div>
             </div>
           </header>
 
@@ -75,6 +88,8 @@ export default function Home() {
             </p>
           </footer>
         </main>
+        <SnowLedge ground max={54} />
+        {CHRISTMAS && <Snow />}
       </div>
     </ViewTransition>
   );

@@ -1,0 +1,159 @@
+/* Christmas theme for the home page. Turn it off in components/home/christmas/config.ts. */
+
+:root[data-theme="dark"]:has(.home[data-christmas]) {
+  --h-bg: #0d141d;
+  --h-elev: #17212d;
+  --h-line: #263241;
+  --h-line-strong: #46566a;
+  --h-muted: #a5b0bc;
+  --h-muted2: #8f9cab;
+  --h-surface: #182330;
+  --h-surface-hover: #1e2b3a;
+  --h-hover: #17212d;
+  --h-hover-strong: #1b2734;
+  --h-scrim: rgba(13, 20, 29, 0.92);
+}
+
+.home[data-christmas] {
+  position: relative;
+}
+
+/* Flakes fall behind the text and cards; settled snow sits on top of them. */
+.home[data-christmas] .home-col {
+  z-index: 1;
+}
+
+.snow-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Snow you kick up flies in front of everything. */
+.snow-front {
+  z-index: 2;
+}
+
+/* The canvas reaches past the edge by the corner radius (16px) so the snow can follow the corners. */
+.snow-ledge {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: calc(100% - var(--ledge-radius));
+  width: 100%;
+  height: 40px;
+  pointer-events: none;
+}
+
+.snow-ground {
+  z-index: 0;
+  bottom: 0;
+  height: 64px;
+}
+
+.snow-on {
+  position: relative;
+  --ledge-radius: 16px;
+}
+
+.shots-list .snow-on {
+  --ledge-radius: 12px;
+}
+
+/* The track clips what sticks out of it, so give the drifts room above the cards. */
+.home[data-christmas] .track {
+  padding-top: 24px !important;
+  margin-top: -24px !important;
+}
+
+.home[data-christmas] .shots-list {
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.home[data-christmas] .shot-btn {
+  background: none;
+}
+
+.santa-wrap {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+
+.santa-hat {
+  position: absolute;
+  left: 5px;
+  top: -15px;
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+
+.snow-toggle[data-on="false"] {
+  opacity: 0.55;
+}
+
+.xmas-lights,
+.xmas-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 52px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-position: 50% 0;
+}
+
+.xmas-lights {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='56' viewBox='0 0 240 56'%3E%3Cpath d='M0 0Q120 54 240 0' fill='none' stroke='%236f7f8f' stroke-width='1.25'/%3E%3Crect x='28' y='10.8' width='4' height='4' rx='1' fill='%2353616f'/%3E%3Cpath d='M30 14.3c3.600 0 4.200 3 3.600 5.200-.6 2.600-2.200 4.600-3.600 5.600-1.400-1-3-3-3.600-5.600-.6-2.200 0-5.200 3.600-5.200z' fill='%23e5484d'/%3E%3Crect x='88' y='24.3' width='4' height='4' rx='1' fill='%2353616f'/%3E%3Cpath d='M90 27.8c3.600 0 4.200 3 3.600 5.200-.6 2.600-2.200 4.600-3.600 5.600-1.400-1-3-3-3.600-5.600-.6-2.200 0-5.200 3.600-5.200z' fill='%23f5b83d'/%3E%3Crect x='148' y='24.3' width='4' height='4' rx='1' fill='%2353616f'/%3E%3Cpath d='M150 27.8c3.600 0 4.200 3 3.600 5.200-.6 2.600-2.200 4.600-3.600 5.600-1.400-1-3-3-3.600-5.600-.6-2.200 0-5.200 3.600-5.200z' fill='%232f9e64'/%3E%3Crect x='208' y='10.8' width='4' height='4' rx='1' fill='%2353616f'/%3E%3Cpath d='M210 14.3c3.600 0 4.200 3 3.600 5.200-.6 2.600-2.200 4.600-3.600 5.600-1.400-1-3-3-3.600-5.600-.6-2.200 0-5.200 3.600-5.200z' fill='%23f5b83d'/%3E%3C/svg%3E");
+}
+
+@keyframes xmas-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.xmas-glow {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='56' viewBox='0 0 240 56'%3E%3Cdefs%3E%3CradialGradient id='g0'%3E%3Cstop offset='0' stop-color='%23e5484d' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23e5484d' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='19.8' r='17' fill='url(%23g0)'/%3E%3Ccircle cx='29' cy='17.8' r='1.300' fill='%23fff' fill-opacity='.9'/%3E%3Cdefs%3E%3CradialGradient id='g2'%3E%3Cstop offset='0' stop-color='%232f9e64' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%232f9e64' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='150' cy='33.3' r='17' fill='url(%23g2)'/%3E%3Ccircle cx='149' cy='31.3' r='1.300' fill='%23fff' fill-opacity='.9'/%3E%3C/svg%3E");
+  animation: xmas-twinkle 3.6s ease-in-out infinite;
+}
+
+.xmas-glow + .xmas-glow {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='56' viewBox='0 0 240 56'%3E%3Cdefs%3E%3CradialGradient id='g1'%3E%3Cstop offset='0' stop-color='%23f5b83d' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23f5b83d' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='90' cy='33.3' r='17' fill='url(%23g1)'/%3E%3Ccircle cx='89' cy='31.3' r='1.300' fill='%23fff' fill-opacity='.9'/%3E%3Cdefs%3E%3CradialGradient id='g3'%3E%3Cstop offset='0' stop-color='%23f5b83d' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23f5b83d' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='210' cy='19.8' r='17' fill='url(%23g3)'/%3E%3Ccircle cx='209' cy='17.8' r='1.300' fill='%23fff' fill-opacity='.9'/%3E%3C/svg%3E");
+  animation-delay: -1.8s;
+}
+
+/* The snow button stops all the movement, lights included. */
+.home:has(.snow-toggle[data-on="false"]) .xmas-glow {
+  animation-play-state: paused;
+}
+
+@media (max-width: 600px) {
+  .home[data-christmas] {
+    padding-top: 76px;
+  }
+
+  .snow-on {
+    --ledge-radius: 12px;
+  }
+
+  .shots-list .snow-on {
+    --ledge-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-glow {
+    animation: none;
+  }
+
+  .snow-sky,
+  .snow-toggle {
+    display: none;
+  }
+}

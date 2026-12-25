@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { optimizedImageUrl } from "@/lib/optimized-image";
 import { carouselProjects, type CarouselProject } from "./data";
+import { SnowLedge } from "./christmas/snow-ledge";
 import { Figures } from "./figures";
 
 const AUTOPLAY_MS = 4000;
@@ -166,33 +167,36 @@ function Card({
 }) {
   const body = (
     <>
-      <div className="square">
-        {p.video ? (
-          <video
-            className="square-media"
-            src={p.video}
-            poster={optimizedImageUrl(p.image, 1080)}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={`${p.name} product preview`}
-            ref={(el) => {
-              if (el) el.muted = true;
-            }}
-          />
-        ) : (
-          <Image
-            className="square-media"
-            src={p.image}
-            alt={`${p.name} product screen`}
-            width={1408}
-            height={784}
-            sizes={CARD_SIZES}
-            loading={eager ? "eager" : "lazy"}
-          />
-        )}
+      <div className="snow-on">
+        <SnowLedge max={18} />
+        <div className="square">
+          {p.video ? (
+            <video
+              className="square-media"
+              src={p.video}
+              poster={optimizedImageUrl(p.image, 1080)}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={`${p.name} product preview`}
+              ref={(el) => {
+                if (el) el.muted = true;
+              }}
+            />
+          ) : (
+            <Image
+              className="square-media"
+              src={p.image}
+              alt={`${p.name} product screen`}
+              width={1408}
+              height={784}
+              sizes={CARD_SIZES}
+              loading={eager ? "eager" : "lazy"}
+            />
+          )}
+        </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
